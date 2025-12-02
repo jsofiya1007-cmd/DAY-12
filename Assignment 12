@@ -1,0 +1,43 @@
+1.Write Xpath to find the buttons in https://www.tutorialspoint.com/selenium/practice/alerts.php
+
+Assuming the buttons have text like “Click Me”, here are possible XPaths:
+
+xpath
+//button[text()="Click Me"]
+
+
+If there are multiple buttons with same text, and you want the first one:
+xpath
+(//button[text()="Click Me"])[1]
+
+
+For the second one (e.g. confirm‑box button):
+xpath
+(//button[text()="Click Me"])[2]
+
+
+Or more general (matching any button whose text contains “Click Me”):
+xpath
+//button[contains(text(),"Click Me")]
+
+
+If the buttons are inside a div or some container, you can combine with the container’s identifier. Example:
+xpath
+//div[@id="alert"]/button
+
+
+
+2.Example CSS Selectors for Elements on the Practice Form Page
+
+Suppose the form has fields / buttons with attributes like name, id, class etc. Here are possible selectors:
+
+           Element                                            CSS Selector (example) 
+
+    Name text‑box (if name="name")                               input[name='name'] 
+   Email text‑box (if name="email")                              input[name='email'] 
+   Password field (if id="password")                             input#password or input[id='password'] 
+Submit / Registration button (if class="btn")                   button.btn or button[class='btn'] 
+ Address textarea (if name="address")                            textarea[name='address'] 
+ Dropdown / select (if name="country")                           select[name='country'] |
+Checkbox input (if type="checkbox" and maybe value="male")       input[type='checkbox'][value='male'] |
+Radio button (if type="radio" and name say “gender”)             input[name='gender'][type='radio'] |
